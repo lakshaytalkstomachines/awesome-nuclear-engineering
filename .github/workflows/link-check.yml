@@ -1,0 +1,65 @@
+name: Weekly link check
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: true
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LABEL: broken-links
+      TITLE: Broken links found by the weekly link check
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --retry-wait-time 5
+            --accept 200..=299,403,429
+            './**/*.md'
+          output: lychee/out.md
+          fail: false
+
+      - name: Open or update the broken-links issue
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          gh label create "$LABEL" --color d73a4a \
+            --description "Dead or failing links reported by the link check" --force
+          {
+            echo "The [weekly link check](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}) found links that failed."
+            echo "Fix or remove each one (\`fix\` or \`remove\` commit, see the commit convention), then close this issue."
+            echo
+            cat lychee/out.md
+          } > issue.md
+          number=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file issue.md
+            gh issue comment "$number" --body "The link check ran again on $(date -u +%F) and still finds broken links. The issue body has the latest report."
+          else
+            gh issue create --title "$TITLE" --label "$LABEL" --body-file issue.md
+          fi
+
+      - name: Close the broken-links issue when all links pass
+        if: steps.lychee.outputs.exit_code == 0
+        run: |
+          number=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "The link check on $(date -u +%F) found no broken links. Closing."
+          fi
