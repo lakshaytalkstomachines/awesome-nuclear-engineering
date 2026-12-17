@@ -1,0 +1,39 @@
+name: Report a broken or outdated link
+description: A link is dead, moved, or the resource no longer belongs on the list.
+title: "Broken link: "
+labels: ["broken-links"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: The name of the resource as it appears on the list.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Current link
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem
+      options:
+        - The link is dead (404 or similar)
+        - The resource moved to a new address
+        - The resource is abandoned or outdated
+        - The description is wrong
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Replacement link
+      description: If you know where the resource lives now.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
