@@ -1,0 +1,25 @@
+#!/bin/sh
+# Rejects commit messages that don't follow COMMIT_CONVENTION.md.
+# Enable with: git config core.hooksPath .githooks
+# Keep TYPES in sync with the Types table in COMMIT_CONVENTION.md.
+
+TYPES="feat|fix|remove|docs|style|refactor|ci|chore|revert"
+subject=$(grep -v '^#' "$1" | head -n 1)
+
+# Let git's own merge and revert messages through.
+case "$subject" in
+  "Merge "*|"Revert "*|"fixup! "*|"squash! "*) exit 0 ;;
+esac
+
+if ! printf '%s\n' "$subject" | grep -Eq "^($TYPES)(\([a-z0-9-]+\))?!?: [^A-Z].*[^.]$"; then
+  echo "commit-msg: subject does not follow COMMIT_CONVENTION.md" >&2
+  echo "  expected: <type>(<scope>): <lowercase imperative subject, no period>" >&2
+  echo "  types:    $(echo "$TYPES" | tr '|' ' ')" >&2
+  echo "  got:      $subject" >&2
+  exit 1
+fi
+
+if [ "${#subject}" -gt 72 ]; then
+  echo "commit-msg: subject is ${#subject} characters; keep it to 72 or fewer" >&2
+  exit 1
+fi
