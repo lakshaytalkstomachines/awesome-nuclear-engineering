@@ -1,0 +1,86 @@
+name: Suggest a resource
+description: Propose a book, course, code, dataset or community for the list.
+title: "Suggest: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a resource. This is a curated list, so please check the
+        [contributing guidelines](https://github.com/lakshaytalkstomachines/awesome-nuclear-engineering/blob/main/CONTRIBUTING.md)
+        first. If you are comfortable with Git, you can also open a pull request directly.
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+      description: The official name of the resource.
+      placeholder: OpenMC
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      description: The canonical page, preferably https. No link shorteners.
+      placeholder: https://openmc.org
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Where on the list it fits best.
+      options:
+        - Getting Started
+        - Reactor Physics
+        - Thermal Hydraulics
+        - Simulation Codes
+        - Nuclear Data
+        - Fuel Cycle
+        - Fusion
+        - Safety and Regulation
+        - Courses
+        - Textbooks
+        - Journals
+        - Organizations
+        - Communities
+        - Other or new section (explain below)
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: One-line description
+      description: Short and factual, starting with a capital letter and ending with a period.
+      placeholder: Open-source Monte Carlo particle transport code for reactor analysis.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs on the list
+      description: What makes it stand out, and who it is useful for.
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access
+      options:
+        - Free and open
+        - Free with registration
+        - Paid, with meaningful free access
+        - Paid only (widely recognised standard reference)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the list and open issues and pull requests, and this is not a duplicate.
+          required: true
+        - label: The resource is actively maintained or still relevant.
+          required: true
+        - label: I am not affiliated with this resource, or I have said so above.
+          required: false
