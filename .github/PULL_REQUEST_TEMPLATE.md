@@ -4,7 +4,7 @@ entries formatted as `- [Name](https://link) - Description.`, and run
 `npx awesome-lint` and `npx markdown-link-check README.md`.
 
 The PR title follows COMMIT_CONVENTION.md, for example
-`feat(codes): add OpenMC` or `fix(courses): update dead link for MIT OCW 22.01`.
+`feat(simulation-codes): add OpenMC` or `fix(courses): update dead link for MIT OCW 22.01`.
 -->
 
 **What this changes:**
