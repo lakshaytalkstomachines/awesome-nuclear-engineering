@@ -31,7 +31,7 @@ Each entry is a single list item in this form:
 ## Pull request rules
 
 - **One item per pull request.** This keeps discussion focused and makes each addition easy to review or revert. Fixes to existing entries (typos, dead links) can be grouped.
-- Write the title and commit messages following the [commit convention](COMMIT_CONVENTION.md), for example `feat(codes): add OpenMC` or `fix(courses): update dead link for MIT OCW 22.01`. The title becomes the squash-merge commit.
+- Write the title and commit messages following the [commit convention](COMMIT_CONVENTION.md), for example `feat(simulation-codes): add OpenMC` or `fix(courses): update dead link for MIT OCW 22.01`. The title becomes the squash-merge commit.
 - In the pull request description, briefly explain why the resource deserves a place on the list.
 - Search existing issues and pull requests first to make sure the resource has not already been suggested.
 

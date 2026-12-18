@@ -45,9 +45,9 @@ The scope is optional. When the change touches one section of the list, use that
 ## Examples
 
 ```text
-feat(codes): add OpenMC
+feat(simulation-codes): add OpenMC
 fix(courses): update dead link for MIT OCW 22.01
-remove(tools): drop unmaintained XYZ simulator
+remove(simulation-codes): drop unmaintained XYZ simulator
 
 The repository has been archived since 2019 and its download links 404.
 
