@@ -31,7 +31,7 @@ Each entry is a single list item in this form:
 ## Pull request rules
 
 - **One item per pull request.** This keeps discussion focused and makes each addition easy to review or revert. Fixes to existing entries (typos, dead links) can be grouped.
-- Use a descriptive title, for example `Add OpenMC` or `Fix broken link for MIT OCW 22.01`.
+- Write the title and commit messages following the [commit convention](COMMIT_CONVENTION.md), for example `feat(codes): add OpenMC` or `fix(courses): update dead link for MIT OCW 22.01`. The title becomes the squash-merge commit.
 - In the pull request description, briefly explain why the resource deserves a place on the list.
 - Search existing issues and pull requests first to make sure the resource has not already been suggested.
 
@@ -51,13 +51,13 @@ Please run these locally before opening your pull request:
    npx markdown-link-check README.md
    ```
 
-   Fix or remove any link that reports as dead before submitting.
+   Fix or remove any link that reports as dead before submitting. A scheduled workflow also scans the list weekly and opens an issue for any dead links it finds.
 
 3. Read through the rendered Markdown on GitHub to make sure your entry looks right.
 
 ## Reporting problems
 
-If you find a broken link, an outdated resource, or something that no longer belongs on the list, please open an issue or a pull request that fixes it.
+To suggest a resource without opening a pull request, use the **Suggest a resource** issue template. If you find a broken link, an outdated resource, or something that no longer belongs on the list, use the **Report a broken or outdated link** template or open a pull request that fixes it.
 
 ## License
 
