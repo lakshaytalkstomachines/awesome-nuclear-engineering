@@ -94,7 +94,7 @@ Nuclear engineering knowledge is spread across national labs, regulators, journa
 - [EUROfusion](https://euro-fusion.org/eurofusion/) - European consortium coordinating fusion research, including JET and DEMO.
 - [FreeGS](https://github.com/freegs-plasma/freegs) - Free boundary Grad-Shafranov solver for tokamak equilibria, in Python.
 - [ITER](https://www.iter.org/few-lines) - The international tokamak under construction in France.
-- [Paramak](https://paramak.readthedocs.io) - Builds parametric 3D CAD models of fusion reactors for neutronics workflows.
+- [Paramak](https://fusion-energy.github.io/paramak) - Builds parametric 3D CAD models of fusion reactors for neutronics workflows.
 - [PlasmaPy](https://github.com/plasmapy/plasmapy) - Community-developed Python package for plasma physics.
 - [PROCESS](https://github.com/ukaea/PROCESS) - UKAEA systems code for designing fusion power plants.
 
